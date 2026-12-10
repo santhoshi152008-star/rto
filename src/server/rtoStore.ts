@@ -25,6 +25,22 @@ export class DomainError extends Error {
   }
 }
 
+export interface RtoStoreSnapshot {
+  admins: StoredAdmin[];
+  owners: OwnerRecord[];
+  vehicles: VehicleRecord[];
+  transfers: OwnershipTransferRecord[];
+  rfidLogs: RfidLogRecord[];
+  auditLogs: AuditLogRecord[];
+  offices: RtoOfficeConfig[];
+  nextAdminId: number;
+  nextOwnerSeq: number;
+  nextVehicleId: number;
+  nextTransferId: number;
+  nextRfidLogId: number;
+  nextAuditId: number;
+}
+
 export class RtoStore {
   private admins: StoredAdmin[] = [];
   private owners: OwnerRecord[] = [];
@@ -43,6 +59,32 @@ export class RtoStore {
 
   constructor() {
     this.seedInitialData();
+  }
+
+  /** Serializable copy of the full registry state, used to persist it between requests. */
+  public toSnapshot(): RtoStoreSnapshot {
+    return {
+      admins: this.admins,
+      owners: this.owners,
+      vehicles: this.vehicles,
+      transfers: this.transfers,
+      rfidLogs: this.rfidLogs,
+      auditLogs: this.auditLogs,
+      offices: this.offices,
+      nextAdminId: this.nextAdminId,
+      nextOwnerSeq: this.nextOwnerSeq,
+      nextVehicleId: this.nextVehicleId,
+      nextTransferId: this.nextTransferId,
+      nextRfidLogId: this.nextRfidLogId,
+      nextAuditId: this.nextAuditId,
+    };
+  }
+
+  /** Rebuilds a store from a previously saved snapshot without re-seeding demo data. */
+  public static fromSnapshot(snapshot: RtoStoreSnapshot): RtoStore {
+    const store = Object.create(RtoStore.prototype) as RtoStore;
+    Object.assign(store, structuredClone(snapshot));
+    return store;
   }
 
   private seedInitialData(): void {

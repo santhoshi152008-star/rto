@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  # The Java / MySQL / ESP32 source bundle is read at runtime by /api/deliverables.
+  included_files = ["rto-java-esp32-bundle/**"]
+
+[dev]
+  # Serve the Vite frontend; /api/* is handled by the Netlify Function in netlify/functions/api.mts.
+  command = "npx vite --port 5173"
+  targetPort = 5173
+  framework = "#custom"
