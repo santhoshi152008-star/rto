@@ -3,7 +3,13 @@ import path from 'path';
 import JSZip from 'jszip';
 import type { DeliverableFile } from '../shared/types.ts';
 
-const BUNDLE_ROOT = path.resolve(process.cwd(), 'rto-java-esp32-bundle');
+// Locally the bundle sits next to the project root; in a deployed Netlify Function it is
+// shipped as an included file under the function's working directory.
+const BUNDLE_ROOT =
+  [process.cwd(), process.env.LAMBDA_TASK_ROOT, '/var/task']
+    .filter((dir): dir is string => Boolean(dir))
+    .map((dir) => path.resolve(dir, 'rto-java-esp32-bundle'))
+    .find((dir) => fs.existsSync(dir)) ?? path.resolve(process.cwd(), 'rto-java-esp32-bundle');
 
 function classifyFile(relPath: string): Omit<DeliverableFile, 'content'> {
   const normalized = relPath.replace(/\\/g, '/');
