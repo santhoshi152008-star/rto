@@ -1,0 +1,10 @@
+# Smart RTO Database & Application Configuration
+# Copy this file to src/main/resources/application.properties for local development,
+# or override via environment variables: RTO_DB_URL, RTO_DB_USER, RTO_DB_PASSWORD.
+
+db.url=jdbc:mysql://localhost:3306/rto_management?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=rto_app_user
+db.password=CHANGE_ME_IN_LOCAL_ENV
+
+rto.default.office=SIM-01
+rfid.serial.baud=115200

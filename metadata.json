@@ -1,0 +1,6 @@
+{
+  "name": "Smart RTO Management System",
+  "description": "Smart RTO Vehicle Registration, Ownership Transfer, and ESP32 RFID Verification Platform with Java 17, MySQL 8, and Arduino Deliverables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
